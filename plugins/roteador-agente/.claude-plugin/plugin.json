@@ -1,0 +1,6 @@
+{
+  "name": "roteador-agente",
+  "version": "1.0.0",
+  "description": "Roteador de agente e intensidade: escolhe o papel (Dev, Estrategista, Redator, Analista, Tutor) e o nível de profundidade antes de responder.",
+  "author": { "name": "madrydigitaloficial-wq" }
+}

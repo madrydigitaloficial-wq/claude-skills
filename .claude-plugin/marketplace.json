@@ -1,0 +1,41 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "lorenzo-skills",
+  "description": "Kit pessoal de economia de tokens: cada plugin vem do seu repositório oficial.",
+  "owner": { "name": "madrydigitaloficial-wq", "url": "https://github.com/madrydigitaloficial-wq" },
+  "plugins": [
+    {
+      "name": "roteador-agente",
+      "source": "./plugins/roteador-agente",
+      "description": "Escolhe agente e nível de intensidade antes de cada resposta."
+    },
+    {
+      "name": "strategic-compact",
+      "description": "Só a skill strategic-compact do Everything Claude Code (sem as outras 300+ skills).",
+      "source": { "source": "git-subdir", "url": "https://github.com/affaan-m/everything-claude-code.git", "path": "skills" },
+      "strict": false,
+      "skills": ["./strategic-compact"],
+      "homepage": "https://github.com/affaan-m/everything-claude-code"
+    },
+    {
+      "name": "graphify",
+      "description": "Grafo de conhecimento de qualquer pasta (código, docs, PDFs). Requer o CLI graphify.",
+      "source": { "source": "github", "repo": "Graphify-Labs/graphify" },
+      "homepage": "https://github.com/Graphify-Labs/graphify"
+    },
+    {
+      "name": "agent-browser",
+      "description": "Automação de navegador para agentes (Vercel). Requer o CLI agent-browser.",
+      "source": { "source": "github", "repo": "vercel-labs/agent-browser" },
+      "strict": false,
+      "skills": ["./skills/agent-browser"],
+      "homepage": "https://github.com/vercel-labs/agent-browser"
+    },
+    {
+      "name": "token-cost",
+      "description": "Contabiliza tokens e custo por tarefa e por projeto (/token-cost).",
+      "source": { "source": "github", "repo": "peiris/token-cost" },
+      "homepage": "https://github.com/peiris/token-cost"
+    }
+  ]
+}
