@@ -32,15 +32,19 @@ Mostre o roteiro e espere aprovação (no modo Sem paradas, siga).
 - **Com gravação da pessoa (melhor):** ela grava o roteiro inteiro olhando para a câmera, vertical. Coloque em `projeto/assets/aroll.mp4`. Extraia os tempos de cada palavra com `$HF transcribe assets/aroll.mp4` e salve como `assets/voice/palavras.json` (`[{text,start,end}]`). Se o transcribe falhar (sem acesso ao modelo Whisper), grave a narração separada por frase e use `node $S/tempos-estimados.mjs`.
 - **Sem gravação:** narração Kokoro (`$HF tts`, voz `pm_alex` ou `pf_dora`, `pt-br`) por frase + `tempos-estimados.mjs`. Nesse caso não há beats `rosto`; use só animação.
 
-## 3. Trilha
+## 3. Trilha e efeitos sonoros
 
-O modelo usa um colchão contínuo sem batida, ~15 dB abaixo da voz, do início ao fim, e quase nenhum efeito sonoro.
+Padrão do Studio (preferência da pessoa): **música com batida + efeitos sonoros em cada entrada**. A referência medida quase não tinha efeitos, mas a pessoa achou parado; o padrão aqui é mais energético.
 
 ```bash
-node $S/trilha-ambiente.mjs projeto/assets/musica.wav <segundos> --tom la --clima escuro
+ffmpeg -i projeto/assets/aroll.mp4 -vn -ac 1 projeto/assets/voz.wav
+node $S/trilha-batida.mjs projeto/assets/musica.wav <segundos> --bpm 112 \
+  --secoes "0:intro,8:groove,<inicio do 1º rosto longo>:break,<volta>:groove,<oferta-5>:build,<oferta>:final" --voz projeto/assets/voz.wav
 ```
 
-Ou uma trilha ambiente licenciada da pessoa. Em `beats.json`: `"musica": { "src": "assets/musica.wav", "volume": 0.25 }`.
+A trilha é sintetizada (sem direitos autorais), com bumbo, palma, chimbal, baixo, arpejo, pad, riser antes de cada virada e sidechain da voz. Em `beats.json`: `"musica": { "src": "assets/musica.wav", "volume": 0.5 }` e `"bpm": 112` (o fundo pulsa na batida). Para um clima calmo, use `trilha-ambiente.mjs`.
+
+Os efeitos sonoros são automáticos: o gerador coloca whoosh em cada corte, pop nos cards e pílulas, digitação no chat, impacto nos títulos, ping nos checks e impacto + brilho + sino na oferta, usando a biblioteca de efeitos do HyperFrames. `"sfx": false` desliga. `"destaquesLegenda": ["palavra", …]` pinta essas palavras de laranja na legenda do rosto.
 
 ## 4. beats.json e geração
 
