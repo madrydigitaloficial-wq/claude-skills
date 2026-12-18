@@ -36,6 +36,14 @@
       "description": "Contabiliza tokens e custo por tarefa e por projeto (/token-cost).",
       "source": { "source": "github", "repo": "peiris/token-cost" },
       "homepage": "https://github.com/peiris/token-cost"
+    },
+    {
+      "name": "hyperframes",
+      "description": "HyperFrames (HeyGen): escreva HTML e renderize vídeo MP4. Legendas, animações, slideshows, captura de sites. Requer Node.js (usa npx hyperframes).",
+      "source": { "source": "git-subdir", "url": "https://github.com/heygen-com/hyperframes.git", "path": "skills" },
+      "strict": false,
+      "skills": ["./hyperframes", "./hyperframes-cli", "./hyperframes-registry", "./media-use", "./reverse-any-video", "./style-sampling", "./figma", "./slideshow", "./remotion-to-hyperframes"],
+      "homepage": "https://github.com/heygen-com/hyperframes"
     }
   ]
 }

@@ -5,7 +5,7 @@
 #       SKIP_CLIS=1 sh install.sh  (só os plugins do Claude Code)
 set -u
 MARKET="madrydigitaloficial-wq/claude-skills"
-PLUGINS="roteador-agente strategic-compact graphify agent-browser token-cost"
+PLUGINS="roteador-agente strategic-compact graphify agent-browser token-cost hyperframes"
 
 have() { command -v "$1" >/dev/null 2>&1; }
 step() { printf '\n==> %s\n' "$1"; }
