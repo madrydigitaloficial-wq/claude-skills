@@ -5,7 +5,7 @@
 #       SKIP_CLIS=1 sh install.sh  (só os plugins do Claude Code)
 set -u
 MARKET="madrydigitaloficial-wq/claude-skills"
-PLUGINS="roteador-agente strategic-compact graphify agent-browser token-cost hyperframes"
+PLUGINS="roteador-agente strategic-compact graphify agent-browser token-cost hyperframes studio"
 
 have() { command -v "$1" >/dev/null 2>&1; }
 step() { printf '\n==> %s\n' "$1"; }
@@ -32,6 +32,7 @@ if [ "${SKIP_CLIS:-0}" != "1" ]; then
   fi
   have uvx || { echo "!! uv não instalado. Veja https://docs.astral.sh/uv/ e rode de novo."; fail=1; }
   have python3 || { echo "!! python3 não encontrado: o token-cost precisa dele."; fail=1; }
+  have ffmpeg && have ffprobe || { echo "!! FFmpeg não encontrado: o Studio e o HyperFrames precisam dele para renderizar (macOS: brew install ffmpeg · Linux: apt install ffmpeg)."; fail=1; }
 fi
 
 step "Marketplace pessoal ($MARKET)"

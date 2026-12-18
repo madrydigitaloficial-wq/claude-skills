@@ -1,7 +1,7 @@
 # Instala o kit de economia de tokens no Claude Code (Windows), nível do usuário.
 # Uso:  powershell -ExecutionPolicy Bypass -File install.ps1
 $Market  = "madrydigitaloficial-wq/claude-skills"
-$Plugins = "roteador-agente","strategic-compact","graphify","agent-browser","token-cost","hyperframes"
+$Plugins = "roteador-agente","strategic-compact","graphify","agent-browser","token-cost","hyperframes","studio"
 function Have($c) { [bool](Get-Command $c -ErrorAction SilentlyContinue) }
 if (-not (Have "claude")) { Write-Host "Claude Code não encontrado: https://code.claude.com"; exit 1 }
 
@@ -14,6 +14,9 @@ if ($env:SKIP_CLIS -ne "1") {
     if (Have "winget") { winget install --id astral-sh.uv -e } else { Write-Host "!! Instale o uv: https://docs.astral.sh/uv/" }
   }
   if (-not (Have "python3") -and -not (Have "python")) { Write-Host "!! O token-cost precisa de Python 3." }
+  if (-not (Have "ffmpeg")) {
+    if (Have "winget") { winget install --id Gyan.FFmpeg -e } else { Write-Host "!! Instale o FFmpeg: o Studio e o HyperFrames precisam dele para renderizar." }
+  }
 }
 
 Write-Host "`n==> Marketplace pessoal"

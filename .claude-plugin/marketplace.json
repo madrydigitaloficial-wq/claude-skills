@@ -40,10 +40,14 @@
     {
       "name": "hyperframes",
       "description": "HyperFrames (HeyGen): escreva HTML e renderize vídeo MP4. Legendas, animações, slideshows, captura de sites. Requer Node.js (usa npx hyperframes).",
-      "source": { "source": "git-subdir", "url": "https://github.com/heygen-com/hyperframes.git", "path": "skills" },
-      "strict": false,
+      "source": { "source": "git-subdir", "url": "https://github.com/heygen-com/hyperframes.git", "path": "skills", "ref": "v0.10.46" },
       "skills": ["./hyperframes", "./hyperframes-cli", "./hyperframes-registry", "./media-use", "./reverse-any-video", "./style-sampling", "./figma", "./slideshow", "./remotion-to-hyperframes"],
       "homepage": "https://github.com/heygen-com/hyperframes"
+    },
+    {
+      "name": "studio",
+      "source": "./plugins/studio",
+      "description": "Estúdio de vídeo curto: do assunto ao post agendado. 9 agentes (roteiro com 3 ganchos, 100 estilos, animação, voz, legenda palavra por palavra, efeitos, música, capa, texto) e agendamento no Metricool. Requer o plugin hyperframes."
     }
   ]
 }
