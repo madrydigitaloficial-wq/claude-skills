@@ -14,6 +14,14 @@ este repositório só guarda a lista (`.claude-plugin/marketplace.json`), a skil
 | hyperframes | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (`skills/`) | Vídeo a partir de HTML (MP4): legendas, animações, slideshows |
 | roteador-agente | este repositório | Escolhe agente e intensidade antes de responder |
 | studio | este repositório (`plugins/studio`) | Estúdio de vídeo curto: do assunto ao post agendado (ver abaixo) |
+| ffmpeg-skill | [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) | 41 ferramentas de FFmpeg com MCP: cortar, legendar, reenquadrar, loudness, exportar |
+| motion-skills | [iart-ai/motion-skills](https://github.com/iart-ai/motion-skills) | Explainers, gráficos animados, b-roll para vídeo de rosto, lower thirds, Remotion |
+| motion-video-director | [mattypark/Motion-graphics-skill](https://github.com/mattypark/Motion-graphics-skill) | Planeja, anima, narra e faz sound design de vídeos completos |
+| motion-graphics | [Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics) | Explainers (3 níveis de energia), b-roll em motion, recorte de objeto, passe de efeitos sonoros |
+| threejs-skills | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | three.js atualizado: materiais, luz, shaders, pós-processamento (cenas 3D) |
+| threejs-skill-package | [impertio-studio/three.js-claude-skill-package](https://github.com/impertio-studio/three.js-claude-skill-package) | Pacote grande de three.js (24 skills) |
+| Ghost Editor | [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor) | Vídeo de rosto cru → reel 9:16 pronto: melhores takes, cortes, legendas, motion, efeitos e trilhas (Mixkit). Instalada em `~/.claude/skills/ghost-editor` |
+| yt-dlp, Whisper | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp), [openai/whisper](https://github.com/openai/whisper) | Baixar vídeos de referência e transcrever áudio |
 
 REA (`reverse-engineer-anything`) e Brag (`brag`, `brag-slim`) são skills da Anthropic que já vêm
 na sua conta do Claude (prefixo `anthropic-skills:`); não precisam de instalação aqui.
