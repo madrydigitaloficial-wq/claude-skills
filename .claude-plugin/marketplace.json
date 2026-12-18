@@ -2,7 +2,10 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "lorenzo-skills",
   "description": "Kit pessoal de economia de tokens: cada plugin vem do seu repositório oficial.",
-  "owner": { "name": "madrydigitaloficial-wq", "url": "https://github.com/madrydigitaloficial-wq" },
+  "owner": {
+    "name": "madrydigitaloficial-wq",
+    "url": "https://github.com/madrydigitaloficial-wq"
+  },
   "plugins": [
     {
       "name": "roteador-agente",
@@ -12,30 +15,165 @@
     {
       "name": "strategic-compact",
       "description": "Só a skill strategic-compact do Everything Claude Code (sem as outras 300+ skills).",
-      "source": { "source": "git-subdir", "url": "https://github.com/affaan-m/everything-claude-code.git", "path": "skills" },
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/affaan-m/everything-claude-code.git",
+        "path": "skills"
+      },
       "strict": false,
-      "skills": ["./strategic-compact"],
+      "skills": [
+        "./strategic-compact"
+      ],
       "homepage": "https://github.com/affaan-m/everything-claude-code"
     },
     {
       "name": "graphify",
       "description": "Grafo de conhecimento de qualquer pasta (código, docs, PDFs). Requer o CLI graphify.",
-      "source": { "source": "github", "repo": "Graphify-Labs/graphify" },
+      "source": {
+        "source": "github",
+        "repo": "Graphify-Labs/graphify"
+      },
       "homepage": "https://github.com/Graphify-Labs/graphify"
     },
     {
       "name": "agent-browser",
       "description": "Automação de navegador para agentes (Vercel). Requer o CLI agent-browser.",
-      "source": { "source": "github", "repo": "vercel-labs/agent-browser" },
+      "source": {
+        "source": "github",
+        "repo": "vercel-labs/agent-browser"
+      },
       "strict": false,
-      "skills": ["./skills/agent-browser"],
+      "skills": [
+        "./skills/agent-browser"
+      ],
       "homepage": "https://github.com/vercel-labs/agent-browser"
     },
     {
       "name": "token-cost",
       "description": "Contabiliza tokens e custo por tarefa e por projeto (/token-cost).",
-      "source": { "source": "github", "repo": "peiris/token-cost" },
+      "source": {
+        "source": "github",
+        "repo": "peiris/token-cost"
+      },
       "homepage": "https://github.com/peiris/token-cost"
+    },
+    {
+      "name": "hyperframes",
+      "description": "HyperFrames (HeyGen): escreva HTML e renderize vídeo MP4. Legendas, animações, slideshows, captura de sites. Requer Node.js (usa npx hyperframes).",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/heygen-com/hyperframes.git",
+        "path": "skills",
+        "ref": "v0.10.46"
+      },
+      "skills": [
+        "./hyperframes",
+        "./hyperframes-cli",
+        "./hyperframes-registry",
+        "./media-use",
+        "./reverse-any-video",
+        "./style-sampling",
+        "./figma",
+        "./slideshow",
+        "./remotion-to-hyperframes"
+      ],
+      "homepage": "https://github.com/heygen-com/hyperframes"
+    },
+    {
+      "name": "studio",
+      "source": "./plugins/studio",
+      "description": "Estúdio de vídeo curto: do assunto ao post agendado. 9 agentes (roteiro com 3 ganchos, 110 estilos, animação, voz, legenda palavra por palavra, efeitos, música, capa, texto) agendamento no Metricool e modo VSL (vídeo de vendas). Requer o plugin hyperframes. Inclui o método Motion Pro (marca real, referência quadro a quadro, grade de batidas, ciclo de crítica, profundidade 2.5D, lote de 10 ângulos)."
+    },
+    {
+      "name": "ffmpeg-skill",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/kajisho5/ffmpeg-skill.git",
+        "path": "ffmpeg-skill",
+        "ref": "plugin",
+        "sha": "b262702a63f9ba0d994c37f3892655a24c430fbf"
+      },
+      "description": "Edição local com FFmpeg: 41 ferramentas (cortar, legendar, reenquadrar, loudness, exportar por plataforma) com servidor MCP. Fonte: kajisho5/ffmpeg-skill."
+    },
+    {
+      "name": "motion-skills",
+      "source": {
+        "source": "github",
+        "repo": "iart-ai/motion-skills",
+        "sha": "eaa73411fc299ef205c89ada88f0d74f018378d1"
+      },
+      "description": "Motion graphics: explainers, gráficos animados, b-roll para vídeo de rosto, Remotion, lower thirds e direção de arte de motion. Fonte: iart-ai/motion-skills."
+    },
+    {
+      "name": "motion-video-director",
+      "source": {
+        "source": "github",
+        "repo": "mattypark/Motion-graphics-skill",
+        "sha": "5db5896235cb2894dab70a94e89d004dfc28d444"
+      },
+      "description": "Planeja, anima, edita, narra e faz sound design de vídeos completos, renderizando localmente. Fonte: mattypark/Motion-graphics-skill."
+    },
+    {
+      "name": "motion-graphics",
+      "source": {
+        "source": "github",
+        "repo": "Barty-Bart/motion-graphics",
+        "sha": "3d83d987d658601d8a1269eb691622bdcd427335"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/explainer-default",
+        "./skills/explainer-engaging",
+        "./skills/explainer-high-energy",
+        "./skills/motion-broll",
+        "./skills/object-separation",
+        "./skills/sound-effects"
+      ],
+      "description": "Explainers (padrão, envolvente, alta energia), b-roll em motion, separação de objeto e passe de efeitos sonoros. Fonte: Barty-Bart/motion-graphics."
+    },
+    {
+      "name": "threejs-skills",
+      "source": {
+        "source": "github",
+        "repo": "CloudAI-X/threejs-skills",
+        "sha": "0e181866f095b5f06d005133876e926515390d95"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "description": "13 skills de three.js atualizadas (materiais, luz, shaders, pós-processamento, animação) para cenas 3D. Fonte: CloudAI-X/threejs-skills."
+    },
+    {
+      "name": "threejs-skill-package",
+      "source": {
+        "source": "github",
+        "repo": "impertio-studio/three.js-claude-skill-package",
+        "sha": "6c190f0db95d6e4b77d7843d181c6d3325c09d0e"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/source/threejs-core/",
+        "./skills/source/threejs-syntax/",
+        "./skills/source/threejs-impl/",
+        "./skills/source/threejs-errors/",
+        "./skills/source/threejs-agents/"
+      ],
+      "description": "Pacote grande de three.js (núcleo, sintaxe, implementação, erros, agentes). Fonte: impertio-studio/three.js-claude-skill-package."
+    },
+    {
+      "name": "remotion",
+      "source": {
+        "source": "github",
+        "repo": "remotion-dev/skills",
+        "sha": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "description": "Skills oficiais do Remotion (vídeo em React): criar, boas práticas de animação, legendas, mapas, elementos prontos, studio, render e upgrade. Fonte: remotion-dev/skills.",
+      "homepage": "https://github.com/remotion-dev/skills"
     }
   ]
 }

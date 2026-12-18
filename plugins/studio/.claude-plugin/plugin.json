@@ -1,0 +1,27 @@
+{
+  "name": "studio",
+  "displayName": "Studio de Vídeo",
+  "version": "1.2.0",
+  "description": "Estúdio de vídeo curto no Claude Code: do assunto ao post agendado. Uma equipe de agentes faz roteiro com 3 ganchos, direção de arte (110 estilos), animação, voz, legenda palavra por palavra, efeitos, música, capa, texto do post agendamento no Metricool e modo VSL (vídeo de vendas) no modelo VSL Noir. Renderiza com HyperFrames e método Motion Pro (marca real capturada do site, referência estudada quadro a quadro, grade de batidas, ciclo de crítica com nota, lado a lado, profundidade 2.5D, estilo salvo como skill e lote de 10 ângulos).",
+  "author": {
+    "name": "madrydigitaloficial-wq",
+    "url": "https://github.com/madrydigitaloficial-wq"
+  },
+  "repository": "https://github.com/madrydigitaloficial-wq/claude-skills",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "reels",
+    "tiktok",
+    "shorts",
+    "hyperframes",
+    "metricool",
+    "legendas",
+    "vsl",
+    "motion-design",
+    "remotion"
+  ],
+  "dependencies": [
+    "hyperframes"
+  ]
+}

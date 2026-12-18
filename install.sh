@@ -5,7 +5,7 @@
 #       SKIP_CLIS=1 sh install.sh  (só os plugins do Claude Code)
 set -u
 MARKET="madrydigitaloficial-wq/claude-skills"
-PLUGINS="roteador-agente strategic-compact graphify agent-browser token-cost"
+PLUGINS="roteador-agente strategic-compact graphify agent-browser token-cost hyperframes studio ffmpeg-skill motion-skills motion-video-director motion-graphics threejs-skills threejs-skill-package remotion"
 
 have() { command -v "$1" >/dev/null 2>&1; }
 step() { printf '\n==> %s\n' "$1"; }
@@ -32,6 +32,18 @@ if [ "${SKIP_CLIS:-0}" != "1" ]; then
   fi
   have uvx || { echo "!! uv não instalado. Veja https://docs.astral.sh/uv/ e rode de novo."; fail=1; }
   have python3 || { echo "!! python3 não encontrado: o token-cost precisa dele."; fail=1; }
+  step "Ferramentas de vídeo: yt-dlp e Whisper (openai/whisper)"
+  if have python3; then python3 -m pip install --user -U yt-dlp openai-whisper opencv-python || { echo "!! yt-dlp/Whisper falharam"; fail=1; }; fi
+
+  step "Ghost Editor (kurbaitaev/ghost-editor) em ~/.claude/skills/ghost-editor"
+  if [ -d "$HOME/.claude/skills/ghost-editor/.git" ]; then git -C "$HOME/.claude/skills/ghost-editor" pull --ff-only
+  else git clone https://github.com/kurbaitaev/ghost-editor "$HOME/.claude/skills/ghost-editor"; fi && {
+    bash "$HOME/.claude/skills/ghost-editor/scripts/link_skills.sh"
+    python3 "$HOME/.claude/skills/ghost-editor/scripts/library_restore.py"
+    bash "$HOME/.claude/skills/ghost-editor/scripts/doctor.sh" || true
+  } || { echo "!! Ghost Editor falhou"; fail=1; }
+
+  have ffmpeg && have ffprobe || { echo "!! FFmpeg não encontrado: o Studio e o HyperFrames precisam dele para renderizar (macOS: brew install ffmpeg · Linux: apt install ffmpeg)."; fail=1; }
 fi
 
 step "Marketplace pessoal ($MARKET)"
