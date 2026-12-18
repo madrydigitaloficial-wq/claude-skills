@@ -10,6 +10,7 @@
 //   "musica": { "src": "assets/music.mp3", "volume": 0.12 },
 //   "palavras": "assets/voice/palavras.json",        // [{text,start,end}] tempos de cada palavra
 //   "paleta": { ... },                               // opcional, sobrescreve PALETA abaixo
+//   "enquadre": { "escala": 1.25, "topo": 0 },        // opcional, para A-roll quadrado ou horizontal
 //   "beats": [
 //     { "tipo": "rosto",  "inicio": 0, "fim": 3.2, "zoom": 1.0,
 //       "pill": { "icone": "✦", "texto": "Feito com esta *tecnologia*", "check": 2.6 } },
@@ -96,7 +97,7 @@ const CSS_BASE = `
   .w { display: inline-block; margin: 0 0.12em; will-change: transform, filter, opacity; }
   .hi { background: linear-gradient(180deg, ${P.destaqueA}, ${P.destaqueB}); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .dest .w:not(.hi) { color: ${P.texto}; }
-  .card { position: absolute; left: 150px; width: 780px; border-radius: 22px; background: ${P.card}; border: 1.5px solid ${P.borda};
+  .card { position: absolute; left: 120px; width: 660px; border-radius: 22px; background: ${P.card}; border: 1.5px solid ${P.borda};
       box-shadow: 0 30px 60px rgba(0,0,0,0.55); padding: 26px 30px; display: flex; align-items: center; gap: 26px; }
   .ic { width: 76px; height: 76px; flex: 0 0 76px; border-radius: 18px; background: ${P.icone}; display: flex; align-items: center; justify-content: center;
       font-size: 36px; color: rgba(255,255,255,0.55); position: relative; overflow: hidden; }
@@ -166,8 +167,21 @@ const cenas = {
     return cenaGrafica(id, b, t.corpo.join("\n"), t.js);
   },
   cards(id, b) {
-    const t = titulo(id, b, 340);
-    let y = Math.max(t.y + 40, 560);
+    // centraliza o bloco (título + cards) perto de y=860, sem subir acima de 300
+    const hTit = (b.linha ? 52 : 0) + (b.destaque ? 104 * Math.ceil(b.destaque.length / 16) : 0) + (b.abaixo ? 70 : 0);
+    const hCards = (b.itens || []).reduce((s, it) => s + (it.chip ? 168 : 128), 0);
+    const topo = Math.max(300, Math.round(860 - (hTit + 40 + hCards) / 2));
+    const t = titulo(id, b, topo);
+    let y = t.y + 40;
+    // "passo": { "atual": 2, "total": 3 } desenha barras de progresso acima do título
+    if (b.passo) {
+      const n = b.passo.total || 3, at = b.passo.atual || 1, bw = 96, gap = 14, x0 = Math.round((W - (n * bw + (n - 1) * gap)) / 2);
+      for (let k = 1; k <= n; k++) {
+        const cor = k < at ? `linear-gradient(90deg, ${P.iconeAtivoA}, ${P.iconeAtivoB})` : "rgba(255,255,255,0.10)";
+        t.corpo.push(`      <div style="position:absolute; left:${x0 + (k - 1) * (bw + gap)}px; top:${topo - 64}px; width:${bw}px; height:8px; border-radius:4px; background:${cor}; opacity:${k < at ? 0.55 : 1}">${k === at ? `<div id="${id}-pp" style="position:absolute; inset:0; border-radius:4px; background:linear-gradient(90deg, ${P.iconeAtivoA}, ${P.iconeAtivoB}); transform-origin:left center"></div>` : ""}</div>`);
+      }
+      t.js.push(`tl.fromTo("#${id}-pp", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 0.08);`);
+    }
     (b.itens || []).forEach((it, i) => {
       const em = fx((it.em ?? b.inicio + 0.6 + i * 0.9) - b.inicio);
       t.corpo.push(`      <div id="${id}-c${i}" class="card" style="top:${y}px">
@@ -308,7 +322,7 @@ writeFileSync(join(proj, "compositions", "legendas.html"), `<template>
     .lg { position: absolute; left: 120px; width: 660px; top: 1010px; text-align: center; font-size: 50px; font-weight: 700; color: #fff;
       text-shadow: 0 3px 14px rgba(0,0,0,0.65); opacity: 0; visibility: hidden; letter-spacing: -0.01em; }
     .w { display: inline-block; }
-    .pill { position: absolute; left: 120px; width: 768px; top: 1120px; height: 96px; border-radius: 48px; display: flex; align-items: center; gap: 22px; padding: 0 22px;
+    .pill { position: absolute; left: 120px; width: 660px; top: 1120px; height: 96px; border-radius: 48px; display: flex; align-items: center; gap: 22px; padding: 0 22px;
       background: rgba(30,28,26,0.72); border: 1.5px solid rgba(255,255,255,0.10); backdrop-filter: blur(14px); color: #fff; font-size: 32px; font-weight: 500; }
     .pic { width: 58px; height: 58px; border-radius: 14px; background: linear-gradient(160deg, ${P.iconeAtivoA}, ${P.iconeAtivoB}); display: flex; align-items: center; justify-content: center; font-size: 28px; }
     .ptx { flex: 1; } .kw { color: ${P.destaqueA}; }
@@ -329,11 +343,19 @@ ${[...pillJs, ...legJs].map((l) => "    " + l).join("\n")}
 
 // A-roll: um <video> por trecho de rosto, com punch-in alternado 1.0 / 1.12 (ou o zoom pedido)
 const aroll = [], arollJs = [];
+// "enquadre": { "escala": 1.25, "topo": 0 } para gravação quadrada/horizontal: o vídeo ocupa a largura
+// vezes a escala, encostado no topo, e some num degradê embaixo (em vez de um zoom de 1,78x no rosto).
+const enq = cfg.enquadre;
+const estiloVideo = enq ? (() => {
+  const lado = Math.round(W * (enq.escala ?? 1.25)), alt = Math.round(lado / (enq.proporcao ?? 1));
+  const mask = "linear-gradient(to bottom, #000 0%, #000 74%, rgba(0,0,0,0) 100%)";
+  return ` style="inset:auto; left:${Math.round((W - lado) / 2)}px; top:${enq.topo ?? 0}px; width:${lado}px; height:${alt}px; -webkit-mask-image:${mask}; mask-image:${mask}"`;
+})() : "";
 rostos.forEach((r, i) => {
   if (!cfg.aroll) return;
   const d = fx(r.fim - r.inicio);
   const z = r.zoom ?? (i % 2 ? 1.12 : 1.0);
-  aroll.push(`      <div id="ar${i}w" class="arw"><video id="ar${i}" src="${esc(cfg.aroll)}" class="clip" data-start="${fx(r.inicio)}" data-duration="${d}" data-media-start="${fx(r.inicio)}" data-track-index="0" muted playsinline></video></div>`);
+  aroll.push(`      <div id="ar${i}w" class="arw"><video id="ar${i}" src="${esc(cfg.aroll)}"${estiloVideo} class="clip" data-start="${fx(r.inicio)}" data-duration="${d}" data-media-start="${fx(r.inicio)}" data-track-index="0" muted playsinline></video></div>`);
   arollJs.push(`tl.fromTo("#ar${i}w", { scale: ${z} }, { scale: ${fx(z + 0.025)}, duration: ${d}, ease: "none" }, ${fx(r.inicio)});`);
 });
 const temVozNoAroll = cfg.aroll && !cfg.narracao;
