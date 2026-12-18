@@ -36,7 +36,9 @@ Você escreve o assunto; uma equipe de 9 agentes entrega um Reels/TikTok/Shorts 
 
 Como usar no Claude Code: *"faz um vídeo sobre &lt;assunto&gt;"* (ou `/studio:studio <assunto>`).
 Outras skills: `/studio:studio-marca` (kit de marca, uma vez), `/studio:studio-serie` (vários vídeos
-ou um calendário) e `/studio:studio-publicar` ("posta amanhã ao meio-dia").
+ou um calendário), `/studio:studio-publicar` ("posta amanhã ao meio-dia") e `/studio:studio-vsl`
+(VSL / vídeo de vendas no modelo "VSL Noir": rosto + telas pretas com brilho laranja, palavras que
+entram quando são ditas, cards, número, chat, três caminhos e oferta, com trilha ambiente própria).
 
 Precisa de: Node.js ≥ 22, FFmpeg e o plugin `hyperframes` (instalado junto). Opcional: conta grátis
 do HyperFrames/HeyGen (voz melhor e música), `pip install kokoro-onnx soundfile` (voz local) e uma

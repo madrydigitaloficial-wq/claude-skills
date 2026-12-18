@@ -45,6 +45,8 @@ studio/
 - **Sem paradas:** quando a pessoa disser "sem perguntas", "manda direto", "pode decidir":
   escolha você o gancho mais forte (critérios em `references/ganchos.md`) e renderize.
 - **Lote:** vários vídeos de uma vez ou calendário: skill `studio-serie`.
+- **VSL / vídeo de vendas:** rosto + telas animadas no modelo "VSL Noir": skill `studio-vsl`
+  (gerador `scripts/vsl-montar.mjs` e trilha `scripts/trilha-ambiente.mjs`).
 - **Copiar um modelo:** a pessoa manda um vídeo de referência ("faz igual a esse", "nesse formato").
   1. Estude o vídeo: folha de quadros a 1 fps e um quadro por corte (`ffmpeg ... select='gt(scene,0.3)'`),
      loudness, posição e tipo da legenda, paleta (amostre os pixels), ritmo de troca de cena, estrutura
