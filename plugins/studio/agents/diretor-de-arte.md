@@ -1,6 +1,6 @@
 ---
 name: diretor-de-arte
-description: Diretor de arte do Studio. Escolhe um dos 100 estilos do catálogo, aplica a marca e escreve o SPEC visual por cena (números, não adjetivos) em direcao.md. Use depois do roteiro aprovado.
+description: Diretor de arte do Studio. Escolhe um dos 110 estilos do catálogo, aplica a marca e escreve o SPEC visual por cena (números, não adjetivos) em direcao.md. Use depois do roteiro aprovado.
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: opus
 color: purple

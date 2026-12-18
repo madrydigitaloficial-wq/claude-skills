@@ -47,7 +47,7 @@
     {
       "name": "studio",
       "source": "./plugins/studio",
-      "description": "Estúdio de vídeo curto: do assunto ao post agendado. 9 agentes (roteiro com 3 ganchos, 100 estilos, animação, voz, legenda palavra por palavra, efeitos, música, capa, texto) e agendamento no Metricool. Requer o plugin hyperframes."
+      "description": "Estúdio de vídeo curto: do assunto ao post agendado. 9 agentes (roteiro com 3 ganchos, 110 estilos, animação, voz, legenda palavra por palavra, efeitos, música, capa, texto) e agendamento no Metricool. Requer o plugin hyperframes."
     }
   ]
 }

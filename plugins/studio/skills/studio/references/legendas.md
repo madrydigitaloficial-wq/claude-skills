@@ -30,6 +30,13 @@ zona segura). Isto aqui é o **padrão visual do Studio** por cima dessas regras
 - **Palavras-chave** (nome do produto, número, verbo do CTA) podem ganhar +10% de tamanho.
   No máximo uma por grupo.
 
+## Variação: legenda no topo (família AN)
+
+Quando o meio da tela é de um card de interface e a base tem uma etiqueta: legenda em y 300–420,
+Inter 800 44–52 px, palavras já ditas em branco, próximas em cinza 50%, palavra falada com 4 colchetes
+de canto na cor de destaque (10 px, traço 3 px) em vez de caixa cheia. Sem título fixo nesse layout:
+a etiqueta inferior faz esse papel.
+
 ## Título fixo (topo)
 
 Separado da legenda: 2 linhas em caixa alta, linha 1 em branco, linha 2 na cor de destaque,

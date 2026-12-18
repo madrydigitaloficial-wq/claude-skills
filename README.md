@@ -25,7 +25,7 @@ Você escreve o assunto; uma equipe de 9 agentes entrega um Reels/TikTok/Shorts 
 | Agente | Faz |
 |---|---|
 | roteirista | 3 ganchos (12 fórmulas, com nota) e roteiro falado com tempos |
-| diretor-de-arte | escolhe 1 de 100 estilos (10 famílias × 10 paletas) e escreve o SPEC por cena |
+| diretor-de-arte | escolhe 1 de 110 estilos (11 famílias × 10 paletas) e escreve o SPEC por cena |
 | sonoplasta | voz (HeyGen, ElevenLabs, Kokoro local ou a sua), tempos de cada palavra, música, efeitos, mix a −14 LUFS |
 | animador | monta o projeto HyperFrames em 1080×1920 preso aos tempos da voz |
 | legendador | legenda palavra por palavra, palavra falada destacada |

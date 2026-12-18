@@ -45,6 +45,16 @@ studio/
 - **Sem paradas:** quando a pessoa disser "sem perguntas", "manda direto", "pode decidir":
   escolha você o gancho mais forte (critérios em `references/ganchos.md`) e renderize.
 - **Lote:** vários vídeos de uma vez ou calendário: skill `studio-serie`.
+- **Copiar um modelo:** a pessoa manda um vídeo de referência ("faz igual a esse", "nesse formato").
+  1. Estude o vídeo: folha de quadros a 1 fps e um quadro por corte (`ffmpeg ... select='gt(scene,0.3)'`),
+     loudness, posição e tipo da legenda, paleta (amostre os pixels), ritmo de troca de cena, estrutura
+     do roteiro (pelas legendas ou pela transcrição). Escreva isso em `referencia.md`.
+  2. Se já existir uma família no catálogo que bate, use-a; se não, descreva a nova família no
+     `direcao.md` no mesmo formato do catálogo.
+  3. Para reconstruir cena a cena, use a skill `hyperframes:reverse-any-video` e troque o conteúdo
+     pelo assunto da pessoa.
+  4. Copie o **formato** (layout, ritmo, tipo de legenda, estrutura do roteiro), nunca a marca,
+     o logo, o nome do produto, as fotos ou o texto de outra pessoa.
 
 ## A equipe e a ordem
 
@@ -109,7 +119,7 @@ em uma linha e como resolver.
 |---|---|
 | Fórmulas de gancho e como escolher o melhor | `references/ganchos.md` |
 | Estrutura do roteiro, tempo de fala, CTA | `references/roteiro.md` |
-| Catálogo de 100 estilos visuais | `references/estilos.md` |
+| Catálogo de 110 estilos visuais | `references/estilos.md` |
 | Legenda palavra por palavra | `references/legendas.md` |
 | Voz, música, efeitos e mix | `references/audio.md` |
 | Capa | `references/capa.md` |

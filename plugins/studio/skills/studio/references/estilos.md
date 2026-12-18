@@ -1,6 +1,6 @@
-# Catálogo de estilos (100)
+# Catálogo de estilos (110)
 
-10 famílias × 10 variações. A **família** define fundo, tipografia, movimento, legenda e
+11 famílias × 10 variações. A **família** define fundo, tipografia, movimento, legenda e
 transições; a **variação** define a paleta e um detalhe próprio. O diretor de arte escolhe uma
 variação pelo código (ex.: `TL-01`) e escreve no `direcao.md`; a marca da pessoa sobrescreve a
 paleta quando existir (`studio/marca.md`).
@@ -238,11 +238,47 @@ Para marca pessoal, consultoria e produto caro.
 | MN-09 | Mármore | #F4F4F2 / #1C1C1C / #8C7B6B | `marble` muito sutil |
 | MN-10 | Luxo | #0A0A0A / #EDE6D6 / #C8A96A | `gloss-sweep` no logo |
 
+## AN — Anúncio Noir (mesa escura, UI flutuante, legenda no topo)
+
+Formato de anúncio de "agência dentro do Claude": foto de uma mesa com monitor, bem escura e
+desfocada, luz quente; no centro, um card de interface flutuando com borda e brilho na cor de
+destaque; a legenda fica **no topo**; embaixo, uma etiqueta em pílula resume o bloco.
+
+- **Fundo:** foto real de mesa/escritório (da pessoa, do banco do HeyGen ou gerada), escurecida
+  para brilho médio ≤ 40, desfoque 6–10 px, vinheta; `push-in` lento de 3% por bloco; luz vazando
+  na cor de destaque (`organic-light-leak-overlay` a 20%). Tratamento via `hyperframes media-treatment`.
+- **Tipos:** Inter 800 (legenda e cards), Archivo Black (números grandes como "12 PROFISSIONAIS").
+- **Legenda no topo:** y 300–420, 1–3 palavras; palavras ditas em branco, as que virão em cinza 50%;
+  a palavra falada com **colchetes de canto** (4 cantos de 10 px, traço 3 px, na cor de destaque).
+- **Card central:** raio 18 px, fundo #141416 a 92%, borda 2 px de destaque, sombra de brilho
+  0 0 40px destaque/35%; cabeçalho em caixa alta 22 px com bolinha "ao vivo" à esquerda e status à direita.
+  Conteúdos: chat com a IA (`claude-exchange`, `typed-prompt`), grade de agentes com ícone de letra,
+  print real de ferramenta (ex.: gerenciador de anúncios) com `ui-focus-zoom`, celulares com criativos
+  (`multi-device-splay`), cartão "Revisor · CONFERIDO" (`success-check`).
+- **Etiqueta inferior:** pílula de destaque com texto em caixa alta 30 px, girada −2°, entra com
+  `spring-pop` em cada bloco (y ≈ 1180). Rodapé pequeno com a marca (y ≈ 1250).
+- **Contador:** números que sobem em cascata ("3 → 12 PROFISSIONAIS") com `count-up` e `stagger-lattice`.
+- **CTA:** logo/nome do produto num card + botão "Clique aqui abaixo" + seta que pulsa para baixo.
+- **Ritmo:** troca de card a cada 1,5–2,5 s; nunca mais que 3 s no mesmo card.
+
+| Código | Nome | Paleta | Detalhe |
+|---|---|---|---|
+| AN-01 | Noir vermelho | #0C0A09 / #FFFFFF / #F44A1E | o da referência |
+| AN-02 | Noir âmbar | #0D0A06 / #FFF7EA / #FF9F1C | luz de abajur |
+| AN-03 | Noir azul | #070A10 / #EEF4FF / #3D8BFF | monitor frio |
+| AN-04 | Noir verde | #070C09 / #EFFFF4 / #22C55E | painel de métricas |
+| AN-05 | Noir roxo | #0B0812 / #F5F0FF / #8B5CF6 | neon discreto |
+| AN-06 | Noir ciano | #061012 / #E8FDFF / #22D3EE | estilo terminal |
+| AN-07 | Noir rosa | #100810 / #FFF0F8 / #F43F8E | beleza/moda |
+| AN-08 | Noir dourado | #0C0A05 / #FFF8E6 / #E5B53A | premium/infoproduto |
+| AN-09 | Noir branco | #0B0B0B / #FFFFFF / #F5F5F5 | destaque em caixa branca e texto preto |
+| AN-10 | Claro de dia | #EDE7DF / #141414 / #D9480F | mesa clara, foto de dia |
+
 ---
 
 ## Como escolher
 
-1. **Assunto pede:** tutorial de app → UI ou TL; opinião/notícia → ED ou KT; números → DT;
+1. **Assunto pede:** anúncio de produto/serviço digital → AN; tutorial de app → UI ou TL; opinião/notícia → ED ou KT; números → DT;
    ensinar conceito → WB; lançamento → CN; reação/história → SC; marca premium → MN; tech/games → PX.
 2. **Marca manda na paleta:** se `marca.md` tem cores, use a família escolhida com as cores da
    marca (fundo, texto, destaque) e diga isso no `direcao.md`.

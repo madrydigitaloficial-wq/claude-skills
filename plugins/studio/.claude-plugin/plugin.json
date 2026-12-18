@@ -2,7 +2,7 @@
   "name": "studio",
   "displayName": "Studio de Vídeo",
   "version": "1.0.0",
-  "description": "Estúdio de vídeo curto no Claude Code: do assunto ao post agendado. Uma equipe de agentes faz roteiro com 3 ganchos, direção de arte (100 estilos), animação, voz, legenda palavra por palavra, efeitos, música, capa, texto do post e agendamento no Metricool. Renderiza com HyperFrames.",
+  "description": "Estúdio de vídeo curto no Claude Code: do assunto ao post agendado. Uma equipe de agentes faz roteiro com 3 ganchos, direção de arte (110 estilos), animação, voz, legenda palavra por palavra, efeitos, música, capa, texto do post e agendamento no Metricool. Renderiza com HyperFrames.",
   "author": { "name": "madrydigitaloficial-wq", "url": "https://github.com/madrydigitaloficial-wq" },
   "repository": "https://github.com/madrydigitaloficial-wq/claude-skills",
   "license": "MIT",
