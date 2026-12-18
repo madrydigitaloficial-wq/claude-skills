@@ -82,7 +82,7 @@
     {
       "name": "studio",
       "source": "./plugins/studio",
-      "description": "Estúdio de vídeo curto: do assunto ao post agendado. 9 agentes (roteiro com 3 ganchos, 110 estilos, animação, voz, legenda palavra por palavra, efeitos, música, capa, texto) agendamento no Metricool e modo VSL (vídeo de vendas). Requer o plugin hyperframes."
+      "description": "Estúdio de vídeo curto: do assunto ao post agendado. 9 agentes (roteiro com 3 ganchos, 110 estilos, animação, voz, legenda palavra por palavra, efeitos, música, capa, texto) agendamento no Metricool e modo VSL (vídeo de vendas). Requer o plugin hyperframes. Inclui o método Motion Pro (marca real, referência quadro a quadro, grade de batidas, ciclo de crítica, profundidade 2.5D, lote de 10 ângulos)."
     },
     {
       "name": "ffmpeg-skill",
@@ -160,6 +160,20 @@
         "./skills/source/threejs-agents/"
       ],
       "description": "Pacote grande de three.js (núcleo, sintaxe, implementação, erros, agentes). Fonte: impertio-studio/three.js-claude-skill-package."
+    },
+    {
+      "name": "remotion",
+      "source": {
+        "source": "github",
+        "repo": "remotion-dev/skills",
+        "sha": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a"
+      },
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ],
+      "description": "Skills oficiais do Remotion (vídeo em React): criar, boas práticas de animação, legendas, mapas, elementos prontos, studio, render e upgrade. Fonte: remotion-dev/skills.",
+      "homepage": "https://github.com/remotion-dev/skills"
     }
   ]
 }

@@ -47,8 +47,12 @@ studio/
 - **Lote:** vários vídeos de uma vez ou calendário: skill `studio-serie`.
 - **VSL / vídeo de vendas:** rosto + telas animadas no modelo "VSL Noir": skill `studio-vsl`
   (gerador `scripts/vsl-montar.mjs` e trilha `scripts/trilha-ambiente.mjs`).
+- **Motion Pro (nível agência):** motion de produto/SaaS, anúncio em motion ou "igual a essa referência" com
+  acabamento máximo: skill `studio-motion-pro` (marca real do site, grade de batidas aprovada antes do código,
+  ciclo de crítica com nota, lado a lado, profundidade 2.5D, estilo salvo como skill, 10 ângulos).
 - **Copiar um modelo:** a pessoa manda um vídeo de referência ("faz igual a esse", "nesse formato").
-  1. Estude o vídeo: folha de quadros a 1 fps e um quadro por corte (`ffmpeg ... select='gt(scene,0.3)'`),
+  1. Estude o vídeo com `node "${CLAUDE_PLUGIN_ROOT}/scripts/estudar-referencia.mjs" ref.mp4 referencia/`
+     (folha de quadros a 1 fps, um quadro por corte, ritmo, movimento, paleta, BPM) e olhe as folhas:
      loudness, posição e tipo da legenda, paleta (amostre os pixels), ritmo de troca de cena, estrutura
      do roteiro (pelas legendas ou pela transcrição). Escreva isso em `referencia.md`.
   2. Se já existir uma família no catálogo que bate, use-a; se não, descreva a nova família no

@@ -45,6 +45,14 @@ for (const py of ["python3", "python"]) {
 }
 linhas.push(`${kokoro ? "✅" : "⚪"} Voz local Kokoro (opcional)${kokoro ? " — instalada" : " — não instalada\n   → só se for usar a voz local: pip install kokoro-onnx soundfile"}`);
 
+// Opcional: ferramentas do studio-motion-pro
+const temPy = (mod) => ["python3", "python"].some((py) => { try { execFileSync(py, ["-c", `import ${mod}`], { stdio: "ignore" }); return true; } catch { return false; } });
+const prof = temPy("onnxruntime, cv2, numpy");
+linhas.push(`${prof ? "✅" : "⚪"} Profundidade 2.5D (opcional)${prof ? " — pronta" : " — não instalada\n   → só para o profundidade.py: pip install onnxruntime opencv-python-headless numpy"}`);
+let pw = false;
+try { execFileSync("node", ["-e", "require('playwright')"], { stdio: "ignore", cwd: process.cwd() }); pw = true; } catch {}
+linhas.push(`${pw ? "✅" : "⚪"} Playwright (opcional)${pw ? " — instalado" : " — não encontrado nesta pasta\n   → só para o capturar-marca.mjs: npm i -D playwright && npx playwright install chromium"}`);
+
 console.log(linhas.join("\n"));
 console.log(falhas ? `\n${falhas} item(ns) para resolver antes do render.` : "\nTudo pronto.");
 process.exit(falhas ? 1 : 0);

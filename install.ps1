@@ -1,7 +1,7 @@
 # Instala o kit de economia de tokens no Claude Code (Windows), nível do usuário.
 # Uso:  powershell -ExecutionPolicy Bypass -File install.ps1
 $Market  = "madrydigitaloficial-wq/claude-skills"
-$Plugins = "roteador-agente","strategic-compact","graphify","agent-browser","token-cost","hyperframes","studio","ffmpeg-skill","motion-skills","motion-video-director","motion-graphics","threejs-skills","threejs-skill-package"
+$Plugins = "roteador-agente","strategic-compact","graphify","agent-browser","token-cost","hyperframes","studio","ffmpeg-skill","motion-skills","motion-video-director","motion-graphics","threejs-skills","threejs-skill-package","remotion"
 function Have($c) { [bool](Get-Command $c -ErrorAction SilentlyContinue) }
 if (-not (Have "claude")) { Write-Host "Claude Code não encontrado: https://code.claude.com"; exit 1 }
 

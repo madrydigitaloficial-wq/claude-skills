@@ -20,6 +20,7 @@ este repositório só guarda a lista (`.claude-plugin/marketplace.json`), a skil
 | motion-graphics | [Barty-Bart/motion-graphics](https://github.com/Barty-Bart/motion-graphics) | Explainers (3 níveis de energia), b-roll em motion, recorte de objeto, passe de efeitos sonoros |
 | threejs-skills | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | three.js atualizado: materiais, luz, shaders, pós-processamento (cenas 3D) |
 | threejs-skill-package | [impertio-studio/three.js-claude-skill-package](https://github.com/impertio-studio/three.js-claude-skill-package) | Pacote grande de three.js (24 skills) |
+| remotion | [remotion-dev/skills](https://github.com/remotion-dev/skills) | Skills oficiais do Remotion (vídeo em React): criar, animação, legendas, mapas, render |
 | Ghost Editor | [kurbaitaev/ghost-editor](https://github.com/kurbaitaev/ghost-editor) | Vídeo de rosto cru → reel 9:16 pronto: melhores takes, cortes, legendas, motion, efeitos e trilhas (Mixkit). Instalada em `~/.claude/skills/ghost-editor` |
 | yt-dlp, Whisper | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp), [openai/whisper](https://github.com/openai/whisper) | Baixar vídeos de referência e transcrever áudio |
 
@@ -47,6 +48,19 @@ Outras skills: `/studio:studio-marca` (kit de marca, uma vez), `/studio:studio-s
 ou um calendário), `/studio:studio-publicar` ("posta amanhã ao meio-dia") e `/studio:studio-vsl`
 (VSL / vídeo de vendas no modelo "VSL Noir": rosto + telas pretas com brilho laranja, palavras que
 entram quando são ditas, cards, número, chat, três caminhos e oferta, com trilha ambiente própria).
+
+`/studio:studio-motion-pro` é o método de estúdio de motion profissional (aprendido em 3 aulas de 2026 sobre
+motion com Claude): regras do estúdio para copiar como `CLAUDE.md`, marca real capturada do site, referência
+estudada quadro a quadro, grade de batidas aprovada antes do código, ciclo de crítica com nota até tudo passar
+de 8, comparação lado a lado, profundidade 2.5D, estilo salvo como skill e lote de 10 ângulos. Ferramentas:
+
+| Script (`plugins/studio/scripts`) | Faz |
+|---|---|
+| `capturar-marca.mjs <url> <pasta>` | logo, ícone, cores, fontes, textos e prints do site (Playwright) |
+| `estudar-referencia.mjs <video> <pasta>` | folhas 1 quadro/s e por corte, ritmo, movimento, trechos parados, paleta, LUFS, BPM |
+| `grade-batidas.mjs <saida.md> --dur --bpm` | tabela de estados batida por batida para aprovar antes do código |
+| `lado-a-lado.mjs <ref> <nosso> <saida.mp4>` | vídeo e folha comparando referência e o nosso |
+| `profundidade.py <foto> <pasta>` | mapa de profundidade, foco de lente, recorte da frente e câmera 2.5D com parallax |
 
 Precisa de: Node.js ≥ 22, FFmpeg e o plugin `hyperframes` (instalado junto). Opcional: conta grátis
 do HyperFrames/HeyGen (voz melhor e música), `pip install kokoro-onnx soundfile` (voz local) e uma
