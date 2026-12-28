@@ -84,6 +84,24 @@
         "repo": "Jakeschincariol/youtube-agent-skill"
       },
       "homepage": "https://github.com/Jakeschincariol/youtube-agent-skill"
+    },
+    {
+      "name": "marketing-skills",
+      "description": "53 skills de marketing (Corey Haines): copywriting, revisão de copy, criativo de anúncio, social, vídeo, lançamento e CRO.",
+      "source": {
+        "source": "github",
+        "repo": "coreyhaines31/marketingskills"
+      },
+      "homepage": "https://github.com/coreyhaines31/marketingskills"
+    },
+    {
+      "name": "boring-marketing",
+      "description": "32 skills de marketing (Boring Marketer): copy de resposta direta, ângulos de posicionamento, landing page, social, Meta Ads e e-mail.",
+      "source": {
+        "source": "github",
+        "repo": "boringmarketer/boring-marketing-skills"
+      },
+      "homepage": "https://github.com/boringmarketer/boring-marketing-skills"
     }
   ]
 }

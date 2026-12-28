@@ -15,6 +15,8 @@ este repositório só guarda a lista (`.claude-plugin/marketplace.json`), a skil
 | prog-video | [ArthurPr0g/prog-video](https://github.com/ArthurPr0g/prog-video) | Edição de vídeo do bruto ao pronto: Reels, cortes na batida, legendas, mixagem e QA |
 | instagram-agent | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | Reels com gancho com nota, legenda, carrossel, stories, DMs e perfil |
 | youtube-agent | [Jakeschincariol/youtube-agent-skill](https://github.com/Jakeschincariol/youtube-agent-skill) | Roteiro, título e thumb, Shorts, retenção, SEO e capítulos |
+| marketing-skills | [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Copywriting, criativo de anúncio, social, lançamento e CRO |
+| boring-marketing | [boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills) | Copy de resposta direta, posicionamento, landing page e Meta Ads |
 
 ## Instalar (uma vez por computador)
 
